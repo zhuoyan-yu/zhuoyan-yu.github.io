@@ -20,24 +20,40 @@ to `python` on PATH. It serves only on this computer's loopback interface.
 
 - `index.html`: biography, publication, experience, projects, and resource links.
 - `assets/site.css`: responsive typography and layout.
-- `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v4_9.pdf` (supplied October 23, 2026).
-- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_9.pdf` (supplied October 23, 2026).
+- `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v4_10.pdf` (supplied October 23, 2026).
+- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_10.pdf` (supplied October 23, 2026).
 
-The user-supplied v4.9 PDFs are the current content reference; the older files in
+The user-supplied v4.10 PDFs are the current content reference; the older files in
 `Summer2026/Resume/` are not the latest versions. The standard coursework versions
 retain NLP (A-) and Deep Learning (in progress); the alternative AllA versions
 omit these courses. The standard versions were selected for their relevance to
 the research profile. The homepage's RepoRevive and LLM test evaluation summaries
 were synchronized with v4.9, retaining the candidate-repository and curated-data
 qualifiers rather than implying a released benchmark or causal result.
-- `CodeFORGE.pdf` and `mygo-report.pdf`: original public research attachments.
+- `CodeFORGE.pdf`: the author-compiled accepted manuscript, confirmed by the user
+  on October 23, 2026. The eight original pages are preserved, with the version
+  label, linked DOI, and IEEE posting notice added in the first-page margins.
+- `mygo-report.pdf`: the original public course-project report.
 
 CodeFORGE's title and primary Paper link now point to IEEE Xplore:
 https://ieeexplore.ieee.org/document/11729522 . The official page lists IJCNN 2026,
 an Xplore addition date of October 19, 2026, and DOI
-https://doi.org/10.1109/IJCNN69854.2026.11729522 . A separate PDF link preserves
-direct access to the existing local paper. The supplied CV/resume PDFs are not
-rewritten; their embedded Paper links still target the conference-hosted PDF.
+https://doi.org/10.1109/IJCNN69854.2026.11729522 . The separate Author PDF link
+serves the accepted manuscript, not the publisher's IEEE Xplore PDF. The supplied
+v4.10 CV/resume PDFs are not rewritten; their embedded Paper links now also point
+to IEEE Xplore.
+
+Follow https://conferences.ieeeauthorcenter.ieee.org/get-published/post-your-paper/
+when updating the local paper. Retain its IEEE copyright notice and DOI. Do not
+replace it with a downloaded publisher version under the standard IEEE copyright
+agreement. The homepage also displays the IEEE notice alongside the paper figures.
+
+Curistro appears under Selected projects, with the Best Innovation Award explicitly
+described as a team award. The project description uses the current CV and
+https://github.com/zhuoyan-yu/curistro . The award is corroborated by the linked NYU
+Shanghai news article. The workflow drawing is a schematic, not a screenshot or
+an empirical result. Student-worker recognition remains in the full CV; there is
+no separate honors page or certificate gallery.
 
 Update dates and content alongside the source resume. Preserve publication
 author lists and verified venues/status. Ongoing research is separate from
@@ -52,6 +68,8 @@ resume are linked without altering their contents.
 - `assets/mygo-comparison.png`: Figure 3, page 6 of `mygo-report.pdf` (caption excluded).
 - `assets/figure-transcription.svg`: original schematic based on the September 9
   resume project description, labeled as a method illustration.
+- `assets/curistro-workflow.svg`: original schematic of teaching an AI student,
+  responding to its questions, and reviewing its answers, based on the project README.
 
 Paper figures are rendered directly from the PDFs, preserving labels and content.
 This original implementation takes inspiration from the compact research
@@ -69,6 +87,11 @@ and maintenance notes immediately before the v3 update, with SHA-256 checksums.
 
 `_archive/2026-10-23-before-cv-v4-9/` preserves those four files before the IEEE
 link and v4.9 update, with SHA-256 checksums and restoration notes.
+
+`_archive/2026-10-23-before-cv-v4-10-curistro/` preserves the homepage, stylesheet,
+both CV downloads, original author paper, and maintenance notes before this update.
+These archives are excluded from the deployed site, but remain visible in the
+public Git repository.
 
 ## Custom domain: zhuoyanyu.com
 
@@ -103,7 +126,7 @@ HTTPS; `https://www.zhuoyanyu.com/` returns a permanent 301 redirect to
 
 To publish future changes, commit and push to `main`; GitHub Pages builds the
 site automatically. Keep `CNAME` and `_config.yml` in place. Cloudflare does not
-need to be changed when editing homepage content. The current v4.9 PDFs already
+need to be changed when editing homepage content. The current v4.10 PDFs already
 use the custom domain in their headers. Keep future PDF updates aligned with
 the current editable resume source.
 
