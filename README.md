@@ -20,13 +20,24 @@ to `python` on PATH. It serves only on this computer's loopback interface.
 
 - `index.html`: biography, publication, experience, projects, and resource links.
 - `assets/site.css`: responsive typography and layout.
-- `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v3.pdf` (supplied September 21, 2026).
-- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v3.pdf` (supplied September 21, 2026).
+- `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v4_9.pdf` (supplied October 23, 2026).
+- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_9.pdf` (supplied October 23, 2026).
 
-The user-supplied v3 PDFs are the current content reference; the older files in
-`Summer2026/Resume/` are not the latest versions. The homepage summarizes the
-new RepoRevive work and updated LLM test evaluation cohort from v3.
+The user-supplied v4.9 PDFs are the current content reference; the older files in
+`Summer2026/Resume/` are not the latest versions. The standard coursework versions
+retain NLP (A-) and Deep Learning (in progress); the alternative AllA versions
+omit these courses. The standard versions were selected for their relevance to
+the research profile. The homepage's RepoRevive and LLM test evaluation summaries
+were synchronized with v4.9, retaining the candidate-repository and curated-data
+qualifiers rather than implying a released benchmark or causal result.
 - `CodeFORGE.pdf` and `mygo-report.pdf`: original public research attachments.
+
+CodeFORGE's title and primary Paper link now point to IEEE Xplore:
+https://ieeexplore.ieee.org/document/11729522 . The official page lists IJCNN 2026,
+an Xplore addition date of October 19, 2026, and DOI
+https://doi.org/10.1109/IJCNN69854.2026.11729522 . A separate PDF link preserves
+direct access to the existing local paper. The supplied CV/resume PDFs are not
+rewritten; their embedded Paper links still target the conference-hosted PDF.
 
 Update dates and content alongside the source resume. Preserve publication
 author lists and verified venues/status. Ongoing research is separate from
@@ -55,6 +66,9 @@ without deciding how to exclude the archive from deployment.
 
 `_archive/2026-09-21-before-cv-v3/` also preserves the homepage, both linked PDFs,
 and maintenance notes immediately before the v3 update, with SHA-256 checksums.
+
+`_archive/2026-10-23-before-cv-v4-9/` preserves those four files before the IEEE
+link and v4.9 update, with SHA-256 checksums and restoration notes.
 
 ## Custom domain: zhuoyanyu.com
 
@@ -89,9 +103,9 @@ HTTPS; `https://www.zhuoyanyu.com/` returns a permanent 301 redirect to
 
 To publish future changes, commit and push to `main`; GitHub Pages builds the
 site automatically. Keep `CNAME` and `_config.yml` in place. Cloudflare does not
-need to be changed when editing homepage content. Update the website address in
-the current editable resume source when available; the supplied v3 PDFs remain
-unchanged, and their old homepage link redirects to the new domain.
+need to be changed when editing homepage content. The current v4.9 PDFs already
+use the custom domain in their headers. Keep future PDF updates aligned with
+the current editable resume source.
 
 Official guides:
 - https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
