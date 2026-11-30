@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://zhuoyanyu.com/">
   <link rel="canonical" href="https://zhuoyanyu.com/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/site.css?v=20261023">
+  <link rel="stylesheet" href="assets/site.css?v=20261130">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
     <div class="shell header-inner">
       <a class="wordmark" href="#about" aria-label="Zhuoyan Yu, back to introduction">zy<span>.</span></a>
       <nav aria-label="Main navigation">
-        <a href="#publications">Research</a>
+        <a href="#ongoing">Research</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a class="nav-cv" href="cv.pdf">CV <span aria-hidden="true">↗</span></a>
@@ -34,7 +34,7 @@
         <p class="eyebrow">Undergraduate · NYU Shanghai</p>
         <h1 id="name">Zhuoyan Yu<span class="name-period">.</span></h1>
         <p class="intro-lead">I work on language models for code<br class="desktop-break"> and how we evaluate them.</p>
-        <p class="intro-copy">At NYU Shanghai, I work on code generation, LLM-generated tests, and behavior-preserving repair of research software. I also work on computer vision, with experience in medical imaging and multimodal systems.</p>
+        <p class="intro-copy">At NYU Shanghai, I study whether <a href="reports/llm-generated-tests.html">tests written by language models</a> catch real faults and how to verify that <a href="reports/reporevive.html">repaired research code</a> still produces the intended result. My work in computer vision spans medical imaging and video generation.</p>
         <div class="social-links" aria-label="Contact and profiles">
           <a href="mailto:zy3077@nyu.edu">Email <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/zhuoyan-yu">GitHub <span aria-hidden="true">↗</span></a>
@@ -56,7 +56,7 @@
       </aside>
     </section>
     <section class="content-section" id="publications" aria-labelledby="publications-title">
-      <div class="section-heading"><h2 id="publications-title">Selected research</h2><span class="section-note">Publication</span></div>
+      <div class="section-heading"><h2 id="publications-title">Publication</h2></div>
       <article class="research-item" aria-labelledby="codeforge-title">
         <figure class="research-figure">
           <a class="figure-link" href="CodeFORGE.pdf#page=1" aria-label="Read the CodeFORGE paper, including this pipeline diagram">
@@ -81,25 +81,28 @@
       </details>
       <p class="publication-notice">© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
     </section>
+    <section class="content-section" id="ongoing" aria-labelledby="ongoing-title">
+      <div class="section-heading"><h2 id="ongoing-title">Current research</h2><span class="section-note">November 2026 reports</span></div>
+      <div class="research-notes">
+        <article>
+          <p class="item-kicker">NYU Shanghai capstone <span>Sep 2026 — present</span></p>
+          <h3><a href="reports/reporevive.html">RepoRevive</a></h3>
+          <p>How do you know a repaired vision model still works? For PWC-Net, our repaired run disagreed with the saved example. Matching the code and weights to their release showed that the newer model was more accurate on that image pair.</p>
+          <p>I extended the paper-to-code collection tools and helped design the output checks. Our vision team verified at least one author task in 85 selected repositories, including 63 that needed a source or build repair.</p>
+          <div class="resource-links"><a href="reports/reporevive.html">Read the research brief <span aria-hidden="true">→</span></a><a href="reports/reporevive.pdf" aria-label="Download the RepoRevive brief as a PDF">PDF</a></div>
+        </article>
+        <article>
+          <p class="item-kicker">Serendipity Research Group <span>Jun 2026 — present</span></p>
+          <h3><a href="reports/llm-generated-tests.html">Reliability of LLM-generated tests</a></h3>
+          <p>A model can find the input that exposes a bug and still give the wrong expected answer. I built an evaluation that checks generated tests against three reference programs and measures which faults the tests actually detect.</p>
+          <p>Across two runs on 22 development problems, checking and replacing selected tests removed all eight wrong expected answers from 163 tests. The revised suites caught the same faulty programs in each run.</p>
+          <div class="resource-links"><a href="reports/llm-generated-tests.html">Read the experiments <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+    </section>
     <section class="content-section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading"><h2 id="experience-title">Research & experience</h2><span class="section-note">2025 — present</span></div>
+      <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
       <div class="experience-list">
-        <article class="experience-item">
-          <div class="experience-date">Sep 2026 — present<span class="status">Ongoing research</span></div>
-          <div><h3>RepoRevive: Research-Code Diagnosis and Repair</h3>
-            <p class="affiliation">Advanced Capstone Project · NYU Shanghai</p>
-            <p>Extended team tooling to index 15,343 paper records across 12 CVPR, ICCV, and ECCV editions and identify 5,283 distinct candidate repository URLs. Designed AI-assisted diagnosis workflows that separate static risks from runtime failures, with fixed task baselines and before/after evidence.</p>
-            <p class="scope-note">Coordinated and reviewed task-level functional repairs in DeamNet, PReNet, and SoftRas, addressing API compatibility failures and visual artifacts missed by basic execution checks.</p>
-          </div>
-        </article>
-        <article class="experience-item">
-          <div class="experience-date">Jun 2026 — present<span class="status">Ongoing research</span></div>
-          <div><h3>LLM Test Generation: Self-Leniency and Framework Evaluation</h3>
-            <p class="affiliation">Serendipity Research Group · NYU Shanghai</p>
-            <p>Studying how same-model and cross-model tests expose faults, with and without access to candidate code. Built Docker-isolated evaluation with a three-reference agreement oracle; curated project data comprise 139 distinct faulty programs across 59 LiveCodeBench problems, passing public but failing private tests.</p>
-            <p class="scope-note">Compared LCB-adapted Direct, TestChain, and ConVerTest under a shared protocol for fault detection, expected-output correctness, and API cost. Case analysis identified how shared semantic errors in auxiliary solutions can retain incorrect assertions and discard fault-revealing tests.</p>
-          </div>
-        </article>
         <article class="experience-item">
           <div class="experience-date">May — Aug 2026<span class="role-label">Research internship</span></div>
           <div><h3>Ant Technologies U.S.</h3>
@@ -119,6 +122,21 @@
     </section>
     <section class="content-section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span class="section-note">Vision, multimodal systems & AI for learning</span></div>
+      <article class="project-item" id="video-upscaling" aria-labelledby="upscaling-title">
+        <figure class="project-figure">
+          <a class="upscale-pair" href="reports/video-preview-upscaling.html#overview" aria-label="See the full reconstruction comparison in the project report">
+            <span><img src="reports/video-assets/learned-ninth.png" width="240" height="240" loading="lazy" alt="Displaced copies of the fabric edges after latent upscaling.">Latent upscaling</span>
+            <span><img src="reports/video-assets/rgb-vae-ninth.png" width="240" height="240" loading="lazy" alt="The same fabric crop with cleaner edges after enlargement in RGB.">RGB + VAE</span>
+          </a>
+          <figcaption>Same still image repeated nine times. Detail at frame 9.</figcaption>
+        </figure>
+        <div><p class="item-kicker">Deep learning course project <span>Fall 2026 · In progress</span></p>
+          <h3 id="upscaling-title"><a href="reports/video-preview-upscaling.html">Preserving motion in 2× video preview upscaling</a></h3>
+          <p>With Yanhao Li, I study how to enlarge a chosen Wan2.2 preview while preserving its motion. I trained and evaluated a small network to prepare the larger latent used for refinement.</p>
+          <p class="scope-note">On eight held-out DAVIS videos, enlarging in RGB before re-encoding gained 3.06 dB over direct latent upscaling, at 254 vs. 12 ms to prepare a nine-frame latent on one H100. Bicubic enlargement of the input pixels gave the highest reconstruction fidelity.</p>
+          <div class="resource-links"><a href="reports/video-preview-upscaling.html">Read the progress report <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
       <article class="project-item" aria-labelledby="mygo-title">
         <figure class="project-figure">
           <a class="figure-link" href="mygo-report.pdf#page=6" aria-label="View the MYGO qualitative comparison in the project report"><img src="assets/mygo-comparison.png" width="976" height="828" loading="lazy" alt="Qualitative examples from the MYGO report: baseline and MYGO generated images, conditioning depth, and predicted depth."></a>
@@ -129,17 +147,6 @@
           <p>Exploring how depth representation affects image generation. Co-designed an 18-channel conditioning signal for Stable Diffusion 1.5 ControlNet, combining raw depth, 16 ordinal layers, and occlusion boundaries.</p>
           <p class="scope-note">Compared with a single-channel baseline on 50k COCO images under a matched 20k-step training budget.</p>
           <div class="resource-links"><a href="mygo-report.pdf">Report <span aria-hidden="true">↗</span></a><a href="https://github.com/JosiahWayne/MYGO">Code <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-item" aria-labelledby="figures-title">
-        <figure class="project-figure">
-          <img class="method-image" src="assets/figure-transcription.svg" width="600" height="390" loading="lazy" alt="Method illustration: OCR, segmentation, and visual language understanding convert paper figures into editable slide elements.">
-          <figcaption>Method illustration</figcaption>
-        </figure>
-        <div><p class="item-kicker">Research project <span>May — Aug 2025</span></p>
-          <h3 id="figures-title">Agentic Figure Transcription for Scientific Papers</h3>
-          <p>A prototype that turns academic figures into editable PowerPoint slides. Combines OCR, SAM segmentation, region-level vision-language classification, and recursive segmentation of small objects.</p>
-          <p class="scope-note">Research Assistant · CSDSE Department, NYU Shanghai</p>
         </div>
       </article>
       <article class="project-item" id="curistro" aria-labelledby="curistro-title">
@@ -168,6 +175,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated October 23, 2026</span><a href="#about">Back to top ↑</a></footer>
+  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated November 30, 2026</span><a href="#about">Back to top ↑</a></footer>
 </body>
 </html>

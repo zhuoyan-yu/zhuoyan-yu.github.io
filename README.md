@@ -23,7 +23,12 @@ to `python` on PATH. It serves only on this computer's loopback interface.
 - `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v4_10.pdf` (supplied October 23, 2026).
 - `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_10.pdf` (supplied October 23, 2026).
 
-The user-supplied v4.10 PDFs are the current content reference; the older files in
+The November 2026 project updates are in `reports/`. The homepage links to the
+RepoRevive brief and its PDF, the LLM test-generation report, and the video
+upscaling course report with its figures and per-source scores. Agentic Figure
+Transcription was removed from the featured projects in this update.
+
+The user-supplied v4.10 PDFs are the current CV downloads; the older files in
 `Summer2026/Resume/` are not the latest versions. The standard coursework versions
 retain NLP (A-) and Deep Learning (in progress); the alternative AllA versions
 omit these courses. The standard versions were selected for their relevance to

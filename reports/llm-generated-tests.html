@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A research overview of how language models choose test inputs, how generated answers can go wrong, and what executable checks recovered on LiveCodeBench development problems.">
+  <title>When can we trust a test written by a language model?</title>
+  <style>
+    :root { color-scheme: light; --paper: #fcfbf7; --ink: #202d30; --muted: #435b5b; --accent: #075c57; --rule: #c7d2cb; --wash: #eaf2ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.09rem/1.62 "Source Sans 3", system-ui, sans-serif; }
+    main { width: min(100% - 2.5rem, 49rem); margin: auto; padding: 3.4rem 0 4rem; }
+    header { border-top: .3rem solid var(--accent); padding-top: 1rem; }
+    .meta, figcaption, footer, .note { color: var(--muted); font-size: .93rem; }
+    .meta { margin: 0; }
+    h1, h2, blockquote { font-family: Spectral, Georgia, serif; }
+    h1 { max-width: 21ch; font-size: clamp(2.25rem, 6.4vw, 3.8rem); line-height: 1.06; font-weight: 500; letter-spacing: -.035em; margin: 1.15rem 0; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2rem); font-weight: 500; line-height: 1.15; margin: 0 0 .85rem; }
+    section, footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5rem; }
+    p { margin: .65rem 0; }
+    .abstract { font-size: 1.19rem; line-height: 1.52; }
+    blockquote { margin: 1.2rem 0; border-left: .25rem solid var(--accent); padding: .8rem 1.05rem; background: var(--wash); font-size: 1.11rem; }
+    code { font-size: .9em; }
+    figure { margin: 1.1rem 0; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    caption { font-weight: 650; text-align: left; padding: 0 0 .55rem; }
+    th, td { text-align: right; padding: .58rem .5rem; border-bottom: 1px solid var(--rule); }
+    th:first-child { text-align: left; }
+    thead th { color: var(--muted); font-size: .87rem; border-top: 1px solid var(--rule); }
+    tbody th { font-weight: 500; }
+    .result { background: var(--wash); }
+    figcaption { line-height: 1.45; margin-top: .45rem; }
+    a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 38rem) { main { width: calc(100% - 2rem); padding-top: 1.4rem; } body { font-size: 1rem; } th, td { padding: .45rem .25rem; } table, thead th { font-size: .84rem; } }
+    @media print { :root { --paper: white; } body { font-size: 10.5pt; } main { width: 100%; padding: 0; } h1 { font-size: 29pt; } h2 { font-size: 16pt; break-after: avoid; } figure, blockquote, tr { break-inside: avoid; } .scroll { overflow: visible; } section, footer { margin-top: 12pt; padding-top: 9pt; } a { color: inherit; } }
+  .home-link{font:500 .84rem/1.5 system-ui,sans-serif;margin:0 0 1.25rem}.home-link a{color:#315c4b;text-underline-offset:.2em}@media print{.home-link{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="home-link"><a href="../index.html#ongoing">← Zhuoyan Yu · Current research</a></p>
+<p class="meta">Research overview · November 2026</p>
+    <h1>When can we trust a test written by a language model?</h1>
+    <p class="abstract">A model can generate exactly the input that exposes a bug and still give the wrong expected answer. We studied both parts of a test on naturally faulty programs. Several model-generated solutions shared a misconception strongly enough to vote down a correct test. Across 22 development problems, checking selected answers against the problem specification and replacing faulty tests removed eight incorrect answers while preserving every observed fault detection.</p>
+  </header>
+
+  <section aria-labelledby="design">
+    <h2 id="design">How we tell whether a test works</h2>
+    <p>We studied programming problems from LiveCodeBench. In one historical screening set, 139 distinct model-generated programs across 59 problems passed every public example and returned a wrong answer on at least one hidden case. This gave us real mistakes that survived the examples available to the generator. Each experiment used the subset that met its own requirements. <a href="https://arxiv.org/abs/2403.07974">LiveCodeBench paper</a></p>
+    <p>For each new input, we scored the expected result only when three qualified reference programs agreed under the problem’s output rules. A timeout, a crash, or an unresolved reference answer had its own outcome. In the input-generation study we asked whether the input made a faulty program return a wrong answer. In the full-test study a detection also required the test’s <em>original expected answer</em> to be correct. Where a qualified correct program was available, we also measured how often a suite rejected it. Hidden tests and reference outputs stayed on the evaluation side.</p>
+    <p class="note">Two earlier investigations helped set these boundaries. TestCase-Eval supplied faulty human submissions for studying whether seeing a program helped target its faults. A SWE-bench artifact audit found incomplete model provenance for some public patch and test records. Attributing a blind spot to the same model requires a known source for both the program and the test.</p>
+  </section>
+
+  <section aria-labelledby="same">
+    <h2 id="same">Does a model miss faults in its own code?</h2>
+    <p>We held the faulty program fixed. Models from the GPT, Qwen and Claude Haiku families generated tests from the problem statement alone or with the program’s anonymized source code. We compared the model that produced the program with the average of the other two. A suite scored a hit if any of its first five valid inputs with an agreed reference answer exposed a wrong answer. Complete comparisons required three scorable generations per model. We averaged within programs and then gave each problem equal weight.</p>
+    <figure>
+      <div class="scroll" role="region" aria-label="Fault exposure by cohort" tabindex="0">
+        <table>
+          <caption>Fault exposure with anonymized source code visible</caption>
+          <thead><tr><th scope="col">Cohort</th><th scope="col">Complete problems / slots</th><th scope="col">Same model</th><th scope="col">Other models</th><th scope="col">Gap in points<br>(95% interval)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Historical screened set</th><td>44 / 93</td><td>22.30%</td><td>27.78%</td><td>−5.49<br>[−11.58, +0.57]</td></tr>
+            <tr><th scope="row">Historical expansion</th><td>30 / 69</td><td>30.85%</td><td>28.82%</td><td>+2.03<br>[−8.69, +13.36]</td></tr>
+            <tr><th scope="row">Torch batch 3</th><td>4 / 8</td><td>20.83%</td><td>20.83%</td><td>0.00<br>[−12.50, +12.50]</td></tr>
+            <tr><th scope="row">Torch batch 4</th><td>9 / 14</td><td>17.28%</td><td>30.86%</td><td>−13.58<br>[−33.33, 0.00]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Each slot is a program selected for testing. The gap is same minus other, calculated before rounding. Intervals are exploratory and resample problems. Protocol and eligibility differences limit cross-cohort comparisons.</figcaption>
+    </figure>
+    <p>The direction varied across cohorts. To isolate the effect of <em>showing the code</em> in Torch batch 4, we compared the same 12 candidates on seven problems with complete results in both conditions. Showing code widened the same-model deficit by 11.11 percentage points. The exploratory 95% interval from resampling problems ranged from −30.95 to +6.35 points for the change. Allowing for all missing results across the 15 planned problems also left either direction possible for the code-visible gap.</p>
+    <p>Coverage tells a different part of the story. In Torch batch 3, 41 code-visible suites reached every measured line and every observed line-to-line transition for their candidate. Of those suites, 35 still missed the fault. A program can follow exactly the same path on two inputs and compute the right value on only one. Transition coverage here uses the transitions observed in execution.</p>
+  </section>
+
+  <section aria-labelledby="baselines">
+    <h2 id="baselines">What goes wrong when models check each other?</h2>
+    <p>We adapted three approaches to one evaluation protocol. Direct generates an input and expected answer together. TestChain separates input design from computing the answer. ConVerTest checks proposed answers against model-generated auxiliary solutions. These auxiliary solutions take part in selecting tests. The three reference programs used for scoring are separate. <a href="https://arxiv.org/abs/2404.13340">TestChain paper</a> · <a href="https://arxiv.org/abs/2602.10522">ConVerTest paper</a></p>
+    <blockquote>One task asks for the shortest length at which a string can be split into consecutive blocks with identical letter counts. For <code>bbaacc</code>, length three gives <code>bba</code> and <code>acc</code>, which have different counts. Lengths one and two fail too, so the answer is six. Four auxiliary solutions counted letters across the whole string and returned three. The consensus filter discarded the correct test. That single input exposed all four known faulty programs for the problem.</blockquote>
+    <p>Buying more inputs also had a price beyond the API bill. In two runs on 22 development problems, spending each problem’s ConVerTest API budget entirely on direct generation detected 73.56% of faulty programs per problem on average. But every one of the 30 suites with a qualified correct-program control rejected that control. ConVerTest detected 19.24% and rejected the control in 0 of those 30 suites. The direct approach delivered over 21,000 assertions, compared with 163 from ConVerTest. These comparisons motivated a second control on how many tests the user actually receives.</p>
+  </section>
+
+  <section aria-labelledby="validation">
+    <h2 id="validation">Which inputs should survive, and with what answers?</h2>
+    <p>We explored whether a test that lost a vote could still catch a fault. Asking a model to construct checkable proofs yielded no repeatable gain in primary fault detection across two authoring runs. A second approach started with directly generated tests, kept answers that drew strong agreement among auxiliary solutions, and recovered some lower-vote answers using executable checks written for individual problems. Those checks could also refute a high-vote answer. A separate evaluator reconstructed the selections using only generation-side information before opening the scoring records.</p>
+    <figure>
+      <div class="scroll" role="region" aria-label="Size-matched suite results" tabindex="0">
+        <table>
+          <caption>Test suites matched to the same size for each problem and run</caption>
+          <thead><tr><th scope="col">Suite delivered</th><th scope="col">Mean fault detection</th><th scope="col">Detection events</th><th scope="col">Wrong answers / tests</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original ConVerTest</th><td>19.24%</td><td>19</td><td>6 / 163</td></tr>
+            <tr><th scope="row">New pool, take tests in original order</th><td>12.65%</td><td>12</td><td>1 / 163</td></tr>
+            <tr><th scope="row">New pool, prioritize disagreements</th><td>31.36%</td><td>37</td><td>8 / 163</td></tr>
+            <tr class="result"><th scope="row">Same selection, check answers and refill</th><td>31.36%</td><td>37</td><td>0 / 163</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>22 development problems, 55 naturally faulty programs, two runs. Detection is averaged by problem. A program detected in both runs counts as two events. The last two rows caught exactly the same programs within each run.</figcaption>
+    </figure>
+    <p>Simply taking the first tests from the new pool performed worse than ConVerTest. Giving preference to inputs that exposed disagreements among proposed solutions changed which faults surfaced. The last step served a different purpose. It removed eight selected tests whose proposed answers could be refuted and filled their slots with tests whose answers agreed with all three references. All eight replacements came from two development problems without qualified correct-program controls. We can measure the improvement in answer quality there. Its effect on rejecting correct programs remains unmeasured.</p>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">What would establish that the method transfers?</h2>
+    <p>The strongest result concerns a fixed set of development problems that informed the checks and selection rules. Matching API budgets and suite sizes still leaves the human cost of writing per-problem checks and the compute cost of running them. We replayed 31 fixed programs during the move to NYU Torch. Serial and four-worker container runs reproduced the historical outputs on all 31. The old and new environments enforce different resource limits, so resource-sensitive outcomes still need their own validation.</p>
+    <p>A nine-problem panel is available for exploratory transfer work, but prior exposure limits its use for confirmation. A decisive comparison would freeze the rule and adaptation budget before inspecting outcomes on fresh problems, give a simple deterministic checker the same information and compute allowance, and report every problem where a check abstains. Measuring fault detection, wrong expected answers and rejection of correct programs together would show whether a user is getting better tests at a comparable cost.</p>
+  </section>
+  <footer>Research project report · Not peer reviewed · Experimental evidence through 23 November 2026.</footer>
+</main>
+</body>
+</html>
