@@ -62,8 +62,10 @@ no separate honors page or certificate gallery.
 
 Update dates and content alongside the source resume. Preserve publication
 author lists and verified venues/status. Ongoing research is separate from
-publications. Keep evaluation qualifiers when reporting results. Internal
-internship metrics are not reproduced in the homepage summary. The CV and
+publications. Keep evaluation qualifiers when reporting results. The Ant internship
+entry links to the December 1 VALDO technical report (`reports/valdo.html` and
+`reports/valdo.pdf`). Its summary uses aggregate internal evaluation results on
+the released VALDO data. The CV and
 resume are linked without altering their contents.
 
 ## Images and provenance
