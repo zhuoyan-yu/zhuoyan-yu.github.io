@@ -13,7 +13,8 @@
   <meta property="og:url" content="https://zhuoyanyu.com/">
   <link rel="canonical" href="https://zhuoyanyu.com/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/site.css?v=20261207">
+  <link rel="stylesheet" href="assets/site.css?v=20261207b">
+  <script defer src="assets/poster-photo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,12 +67,18 @@
           <div class="resource-links"><a href="https://ieeexplore.ieee.org/document/11729522">Paper · IEEE <span aria-hidden="true">↗</span></a><a href="CodeFORGE.pdf">Author PDF <span aria-hidden="true">↗</span></a><a href="https://github.com/NYU-Serendipity-LLM4Coding/CodeFORGE">Code <span aria-hidden="true">↗</span></a></div>
         </div>
         <figure class="poster-at-conference">
-          <a href="assets/codeforge-wcci-2026.jpg" aria-label="View the WCCI poster session photo at full size">
+          <a id="view-poster-photo" href="assets/codeforge-wcci-2026.jpg" aria-label="View the WCCI poster session photo at full size">
             <img src="assets/codeforge-wcci-2026.jpg" width="761" height="750" alt="Zhuoyan Yu presenting CodeFORGE at the IEEE WCCI poster session.">
           </a>
           <figcaption>Poster session · IEEE WCCI 2026</figcaption>
         </figure>
       </article>
+      <dialog id="poster-photo" class="photo-dialog" aria-label="WCCI 2026 poster session photo">
+        <img src="assets/codeforge-wcci-2026.jpg" width="761" height="750" alt="Zhuoyan Yu presenting CodeFORGE at the IEEE WCCI poster session.">
+        <form method="dialog">
+          <button type="submit" aria-label="Close photo" autofocus>×</button>
+        </form>
+      </dialog>
       <details class="framework-details">
         <summary>Explore the CodeFORGE framework <span aria-hidden="true">+</span></summary>
         <figure>
