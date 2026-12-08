@@ -1,0 +1,9 @@
+scene,face_frames_of_9,face_rule,person_rule,detail_vote,qualified_four_step_gain
+Bus,0,False,False,tie,False
+Elephant,3,True,False,tie,False
+DJ,0,False,True,tie,False
+Dog,1,False,False,tie,False
+Boxing,2,True,True,four steps,True
+Koala,0,False,False,tie,False
+Snowboarding,2,True,True,four steps,True
+Judo,2,True,True,four steps,True

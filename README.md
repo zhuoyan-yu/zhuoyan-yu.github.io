@@ -20,21 +20,16 @@ to `python` on PATH. It serves only on this computer's loopback interface.
 
 - `index.html`: biography, publication, experience, projects, and resource links.
 - `assets/site.css`: responsive typography and layout.
-- `cv.pdf`: two-page CV copied unchanged from `Downloads/Zhuoyan_Yu_CV_TwoPages_v4_10.pdf` (supplied October 23, 2026).
-- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_10.pdf` (supplied October 23, 2026).
+- `cv.pdf`: two-page CV copied unchanged from `Fall2026/Application Materials/Zhuoyan_Yu_CV_TwoPages_v4_22.pdf` (supplied December 8, 2026).
+- `resume.pdf`: one-page resume copied unchanged from `Downloads/Zhuoyan_Yu_CV_OnePage_v4_22.pdf` (supplied December 8, 2026).
 
-The November 2026 project updates are in `reports/`. The homepage links to the
-RepoRevive brief and its PDF, the LLM test-generation report, and the video
-upscaling course report with its figures and per-source scores. Agentic Figure
-Transcription was removed from the featured projects in this update.
+The current RepoRevive and Wan2.2 reports are the December 2026 editions. Each
+web edition links to its original PDF and the dated November report under
+Earlier experiments. Keep their existing report URLs because the CV links to them.
 
-The user-supplied v4.10 PDFs are the current CV downloads; the older files in
-`Summer2026/Resume/` are not the latest versions. The standard coursework versions
-retain NLP (A-) and Deep Learning (in progress); the alternative AllA versions
-omit these courses. The standard versions were selected for their relevance to
-the research profile. The homepage's RepoRevive and LLM test evaluation summaries
-were synchronized with v4.9, retaining the candidate-repository and curated-data
-qualifiers rather than implying a released benchmark or causal result.
+The standard coursework editions retain NLP (A-) and Deep Learning (in progress).
+The older files in `Summer2026/Resume/` are not the current downloads.
+
 - `CodeFORGE.pdf`: the author-compiled accepted manuscript, confirmed by the user
   on October 23, 2026. The eight original pages are preserved, with the version
   label, linked DOI, and IEEE posting notice added in the first-page margins.
@@ -45,7 +40,7 @@ https://ieeexplore.ieee.org/document/11729522 . The official page lists IJCNN 20
 an Xplore addition date of October 19, 2026, and DOI
 https://doi.org/10.1109/IJCNN69854.2026.11729522 . The separate Author PDF link
 serves the accepted manuscript, not the publisher's IEEE Xplore PDF. The supplied
-v4.10 CV/resume PDFs are not rewritten; their embedded Paper links now also point
+v4.22 CV/resume PDFs are not rewritten; their embedded Paper links now also point
 to IEEE Xplore.
 
 Follow https://conferences.ieeeauthorcenter.ieee.org/get-published/post-your-paper/
@@ -133,7 +128,7 @@ HTTPS; `https://www.zhuoyanyu.com/` returns a permanent 301 redirect to
 
 To publish future changes, commit and push to `main`; GitHub Pages builds the
 site automatically. Keep `CNAME` and `_config.yml` in place. Cloudflare does not
-need to be changed when editing homepage content. The current v4.10 PDFs already
+need to be changed when editing homepage content. The current v4.22 PDFs already
 use the custom domain in their headers. Keep future PDF updates aligned with
 the current editable resume source.
 

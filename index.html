@@ -95,13 +95,13 @@
       <p class="publication-notice">© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
     </section>
     <section class="content-section" id="ongoing" aria-labelledby="ongoing-title">
-      <div class="section-heading"><h2 id="ongoing-title">Current research</h2><span class="section-note">November 2026 reports</span></div>
+      <div class="section-heading"><h2 id="ongoing-title">Current research</h2><span class="section-note">Research reports</span></div>
       <div class="research-notes">
         <article>
           <p class="item-kicker">NYU Shanghai capstone <span>Sep 2026 — present</span></p>
           <h3><a href="reports/reporevive.html">RepoRevive</a></h3>
-          <p>How do you know a repaired vision model still works? For PWC-Net, our repaired run disagreed with the saved example. Matching the code and weights to their release showed that the newer model was more accurate on that image pair.</p>
-          <p>I extended the paper-to-code collection tools and helped design the output checks. Our vision team verified at least one author task in 85 selected repositories, including 63 that needed a source or build repair.</p>
+          <p>A repaired video interpolation program generated all 379 requested frames, then failed when an independent grader reran the submitted code. I helped design checks that rerun the workload and compare its scientific outputs with a reference.</p>
+          <p>Our vision team assembled 75 evaluation tasks across 74 repositories. By December 6, one agent had attempted 40 selected tasks. Its first submission passed independent grading on 35. Four attempts timed out before submission.</p>
           <div class="resource-links"><a href="reports/reporevive.html">Read the research brief <span aria-hidden="true">→</span></a><a href="reports/reporevive.pdf" aria-label="Download the RepoRevive brief as a PDF">PDF</a></div>
         </article>
         <article>
@@ -146,10 +146,10 @@
           <figcaption>Same still image repeated nine times. Detail at frame 9.</figcaption>
         </figure>
         <div><p class="item-kicker">Deep learning course project <span>Fall 2026 · In progress</span></p>
-          <h3 id="upscaling-title"><a href="reports/video-preview-upscaling.html">Preserving motion in 2× video preview upscaling</a></h3>
-          <p>With Yanhao Li, I study how to enlarge a chosen Wan2.2 preview while preserving its motion. I trained and evaluated a small network to prepare the larger latent used for refinement.</p>
-          <p class="scope-note">On eight held-out DAVIS videos, enlarging in RGB before re-encoding gained 3.06 dB over direct latent upscaling, at 254 vs. 12 ms to prepare a nine-frame latent on one H100. Bicubic enlargement of the input pixels gave the highest reconstruction fidelity.</p>
-          <div class="resource-links"><a href="reports/video-preview-upscaling.html">Read the progress report <span aria-hidden="true">→</span></a></div>
+          <h3 id="upscaling-title"><a href="reports/video-preview-upscaling.html">Inference-Time Decisions in Image-to-Video Diffusion</a></h3>
+          <p>With Yanhao Li, I studied how to preserve a chosen Wan2.2 preview when enlarging it. I trained a network to correct bicubically enlarged frames. On 12 fresh DAVIS videos, the 75% correction improved reconstruction PSNR on every source, from 29.96 to 31.43 dB on average.</p>
+          <p class="scope-note">On eight new generated scenes, I blind-reviewed paired outputs. Preselecting four clips for refinement captured all three detail gains I observed and saved 49.7% in a serial timing simulation starting from cached previews.</p>
+          <div class="resource-links"><a href="reports/video-preview-upscaling.html">Read the project report <span aria-hidden="true">→</span></a><a href="reports/inference-time-decisions.pdf" aria-label="Download the video project report as a PDF">PDF</a></div>
         </div>
       </article>
       <article class="project-item" aria-labelledby="mygo-title">
@@ -190,6 +190,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated December 7, 2026</span><a href="#about">Back to top ↑</a></footer>
+  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated December 8, 2026</span><a href="#about">Back to top ↑</a></footer>
 </body>
 </html>

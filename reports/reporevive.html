@@ -1,11 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RepoRevive · Verifying repairs to computer vision research code | Zhuoyan Yu</title>
-<meta name="author" content="Zhuoyan Yu">
-<meta name="description" content="Zhuoyan Yu’s personal research brief on screening, repairing and verifying computer vision research repositories.">
-<style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Zhuoyan Yu"><meta name="description" content="Research brief on screening computer vision repositories and independently verifying scientific software repairs."><title>RepoRevive · Verifying repairs to computer vision research code | Zhuoyan Yu</title><style>
 :root{color-scheme:light;--ink:#1a2e33;--muted:#4c6164;--teal:#096961;--line:#d4dfdb;--page:#fdfcf9;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif;--serif:"STIX Two Text",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--serif);-webkit-text-size-adjust:100%}
@@ -19,9 +12,9 @@ header .wrap{padding:clamp(2.1rem,5vw,4.75rem) 0 clamp(1.8rem,4vw,3rem)}
 h1{font:normal clamp(3.2rem,7.1vw,6.15rem)/1.02 var(--serif);letter-spacing:-.048em;margin:0}
 .subtitle{font:normal clamp(1.35rem,2.7vw,2rem)/1.26 var(--serif);margin:.55rem 0 1.45rem;color:#294b49}
 .identity{display:flex;align-items:end;justify-content:space-between;gap:1.3rem;flex-wrap:wrap}
-.meta,.brief-type,.download,nav,summary{font-family:var(--sans)}
-.meta,.brief-type{font-size:.94rem;line-height:1.55;margin:0}
-.brief-type{color:var(--muted)}
+.meta,.draft,.download,nav,summary{font-family:var(--sans)}
+.meta,.draft{font-size:.94rem;line-height:1.55;margin:0}
+.draft{color:var(--muted)}
 .download{display:inline-flex;align-items:center;min-height:42px;border:1px solid #8da9a2;padding:.4rem .9rem;border-radius:.3rem;font-size:.94rem;text-decoration:none}
 .download:hover{background:#e2ebe5}
 main.wrap{display:grid;grid-template-columns:minmax(10rem,13.7rem) minmax(0,43.5rem);column-gap:clamp(2rem,5vw,5rem);justify-content:start;padding-top:clamp(2rem,4.5vw,3.8rem);padding-bottom:5rem}
@@ -56,43 +49,32 @@ strong{color:#1e4844}
  body,header{background:white;color:black}header{border-top:0}
  .wrap,main.wrap{width:100%;display:block}.rail,.mobile-nav,.download,.skip{display:none!important}
  header .wrap{padding:0 0 .75rem}main.wrap{padding:.8rem 0 0}
- h1{font-size:31pt}.subtitle{font-size:16pt;margin:3pt 0 7pt}.brief-type,.meta{font-size:9pt}
+ h1{font-size:31pt}.subtitle{font-size:16pt;margin:3pt 0 7pt}.draft,.meta{font-size:9pt}
  article,article .opening{font-size:10.5pt;line-height:1.42}article p{margin-bottom:.5em;orphans:3;widows:3}
  article h2,article h3{break-after:avoid;margin:.9em 0 .4em}article h2{font-size:16pt}article h3{font-size:13pt}
  article .part-title{break-before:page;border:0;padding:0;margin:0}
  article a{color:inherit}
 }
-.home-link{font:500 .84rem/1.5 system-ui,sans-serif;margin:0 0 1.25rem}.home-link a{color:#315c4b;text-underline-offset:.2em}@media print{.home-link{display:none}}
-</style>
-</head>
-<body>
-<a class="skip" href="#overview">Skip to the report</a>
-<header><div class="wrap"><p class="home-link"><a href="../index.html#ongoing">← Zhuoyan Yu · Current research</a></p>
-<h1>RepoRevive</h1><p class="subtitle">Verifying repairs to computer vision research code</p>
-<div class="identity"><div><p class="meta">Zhuoyan Yu · NYU Shanghai · 30 November 2026</p><p class="brief-type">Personal research brief</p></div>
-<a class="download" href="reporevive.pdf" download>Download PDF</a></div></div></header>
-<main class="wrap"><aside class="rail"><nav aria-label="Report sections"><ul><li><a href="#overview">Overview</a></li><li><a href="#screening">Static screening</a></li><li><a href="#tasks">Running author tasks</a></li><li><a href="#pwc-net">PWC-Net</a></li><li><a href="#rcan">RCAN</a></li><li><a href="#benchmark">Repair-agent evaluation</a></li></ul></nav></aside><div>
-<details class="mobile-nav"><summary>Report sections</summary><nav aria-label="Report sections"><ul><li><a href="#overview">Overview</a></li><li><a href="#screening">Static screening</a></li><li><a href="#tasks">Running author tasks</a></li><li><a href="#pwc-net">PWC-Net</a></li><li><a href="#rcan">RCAN</a></li><li><a href="#benchmark">Repair-agent evaluation</a></li></ul></nav></details>
-<article id="overview" aria-label="Research brief" tabindex="-1"><p class="opening">An old vision model can run again and still give the wrong answer. It can also disagree with a saved example and be right: the example may come from an earlier release. In RepoRevive, I studied how to tell those cases apart. We start with code linked to published papers, identify a specific experiment the authors intended to run, and ask what evidence would establish that a repair preserved its result.</p>
-<p class="contribution"><strong>My contribution.</strong> RepoRevive is a capstone project with Yijun Shen and Yichen Zhao spanning machine learning, computer vision, and natural language processing. For the vision track, I extended the team’s paper-to-code collection tools, coordinated AI-assisted screening and repair experiments, and helped design and review the checks on their outputs. The counts below describe the vision team’s results.</p>
-<section aria-labelledby="screening"><h2 id="screening">What we could learn before running the code</h2>
-<p>I added collectors for the CVF and ECVA proceedings. Across 12 editions of CVPR, ICCV, and ECCV from 2017 to 2022, we indexed <strong>15,343 papers</strong>. Matching titles to archived official-code links connected 5,260 papers to <strong>5,283 accessible repositories</strong>. We recorded the exact revision we screened so another investigator could inspect the same files.</p>
-<p>We screened six things that can affect an experiment: online services, Python libraries and APIs, native builds and CUDA, data and model weights, system tools, and the code and files needed by a task. For <strong>944 distinct repositories</strong>, the available evidence supported at least one specific risk. Simply requiring a GPU or a separate download was recorded as a prerequisite. To establish whether a risk actually stopped an experiment, we had to run the relevant task.</p>
-<p>One early rule showed why that distinction mattered. It treated calls to the PyTorch tensor constructor as uses of a removed module with the same name. After checking what the name referred to in the source, <strong>1,559 repositories</strong> had no recorded location left to support that particular removal warning. The correction changed our reading of the scan without changing a line of those repositories.</p>
-</section>
-<section aria-labelledby="tasks"><h2 id="tasks">What we verified by running author tasks</h2>
-<p>For each selected task, we specified the input, the author’s command, and the output we would check. We ran the original code, recorded where it stopped or what it produced, and checked the repaired run against the same task. As of 30 November, <strong>85 repositories</strong> had a verified output for at least one author task. <strong>63 of those 85</strong> passed after a source or build repair. These totals describe selected tasks. Estimating how often repairs succeed across the full collection would require a different sampling design and a count of all attempts.</p>
-</section>
-<h2 class="part-title" id="validation">How we checked the result</h2>
-<section aria-labelledby="pwc-net"><h3 id="pwc-net">PWC-Net · Which release produced the example?</h3>
-<p>PWC-Net estimates how far each pixel moves between two images. Its repository included two frames, trained weights, and a saved prediction. When our repaired run disagreed with that prediction, either the repair had changed the model or the example belonged to a different release. We tested both releases on the same GPU and the same frames, pairing each revision with its own weights.</p>
-<p>The June 2018 release reproduced the saved example to within <strong>0.000007 pixels</strong> of mean difference. The July update retained the old example file. Its prediction differed from that file by <strong>0.51 pixels</strong>, yet its mean error against the dataset’s known motion on this pair fell from <strong>0.67 to 0.59 pixels</strong>. Grading both versions against the saved file would have penalized the more accurate prediction. We learned to identify which code and weights produced a reference before using it to judge a repair. <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Sun_PWC-Net_CNNs_for_CVPR_2018_paper.pdf">Original paper</a> · <a href="https://github.com/NVlabs/PWC-Net">Authors’ repository</a></p>
-</section>
-<section aria-labelledby="rcan"><h3 id="rcan">RCAN · Could we recover the published image-quality scores?</h3>
-<p>For this image super-resolution model, we could go beyond a single example. We took the images our runs actually produced, compared them with the high-resolution references, and independently recomputed two measures of reconstruction quality, PSNR and SSIM. Across five datasets, all <strong>100 values</strong> for RCAN and RCAN+ in Tables 2 and 3 matched the paper within the tolerances set before evaluation.</p>
-<p>That agreement answers a specific question about the authors’ two model variants. For four external datasets, we could not establish the identity of every historical low-resolution input image. We therefore report the score agreement alongside that gap in the input record. <a href="https://openaccess.thecvf.com/content_ECCV_2018/papers/Yulun_Zhang_Image_Super-Resolution_Using_ECCV_2018_paper.pdf">Original paper, Tables 2–3</a></p>
-</section>
-<section aria-labelledby="benchmark"><h3 id="benchmark">What makes a case useful for evaluating a repair agent?</h3>
-<p>A verified task can supply a reference for another solver. To make the task independently gradable, we also need a reproducible starting state, a check sensitive to wrong outputs, and a way for the grader to rerun the submitted code. In a pilot covering <strong>four repositories and 14 tests</strong>, independent solver sessions submitted fixes and graders reran the frozen submissions on the same server. Those tests can include several conditions for one repair. The next step is to package more cases for independent use and compare repair agents under the same task definitions and budgets.</p>
-</section></article></div></main>
-</body></html>
+ header .identity p{margin:0;font:.94rem/1.55 var(--sans);color:var(--muted)}article h3{margin-top:1.85rem}main.wrap>div{min-width:0}
+.edition-links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin:0 0 1rem;font:500 .88rem/1.55 system-ui,sans-serif}.edition-links a{color:#215b51;text-underline-offset:.18em}.earlier-work{border-top:1px solid #cbdad6;margin-top:2rem;padding-top:1rem}.earlier-work p{max-width:73ch}@media print{.edition-links{display:none}}
+</style></head><body><a class="skip" href="#overview">Skip to the report</a><header><div class="wrap"><p class="edition-links"><a href="../index.html#ongoing">← Zhuoyan Yu · Current research</a><a href="#earlier-work">Earlier experiments</a></p><h1>RepoRevive</h1><p class="subtitle">Verifying repairs to computer vision research code</p><div class="identity"><div><p>Zhuoyan Yu · NYU Shanghai · 8 December 2026<br />
+Personal research brief · Computer Science and Data Science Capstone</p>
+</div><a class="download" href="reporevive.pdf" download="RepoRevive_Research_Brief_2026-12-08.pdf">Download the two-page PDF</a></div></div></header><main class="wrap"><aside class="rail"><nav aria-label="Sections"><ul><li><a href="#s1">Which repositories warranted a closer look?</a></li><li><a href="#s2">What did we build from the investigations?</a></li><li><a href="#s4">An old reference file can penalize a better prediction</a></li><li><a href="#s5">A paper table can be checked against the generated images</a></li><li><a href="#s6">Can someone else run the submitted repair?</a></li></ul></nav></aside><div><details class="mobile-nav"><summary>Sections</summary><nav><ul><li><a href="#s1">Which repositories warranted a closer look?</a></li><li><a href="#s2">What did we build from the investigations?</a></li><li><a href="#s4">An old reference file can penalize a better prediction</a></li><li><a href="#s5">A paper table can be checked against the generated images</a></li><li><a href="#s6">Can someone else run the submitted repair?</a></li></ul></nav></details><article id="overview" tabindex="-1"><p class="opening">A video interpolation program generated all 379 frames we asked for. When an independent evaluator tried to regenerate them from the submitted code, the program stopped before it could produce a score. In RepoRevive, I studied what evidence we need before we can say that a repair has recovered a scientific experiment.</p>
+<p class="contribution"><strong>My contribution.</strong> I worked on the computer vision track of a capstone with Yijun Shen and Yichen Zhao spanning machine learning, vision and natural language processing. I extended the team’s paper-to-code collection tools for vision conferences, coordinated AI-assisted screening and repair experiments, and helped design and review the checks on scientific outputs. The results below cover our vision track.</p>
+<h3 id="s1"><span id="screening"></span>Which repositories warranted a closer look?</h3>
+<p>I added collectors for the CVF and ECVA proceedings. Across 12 editions of CVPR, ICCV and ECCV from 2017 to 2022, we indexed <strong>15,343 papers</strong> and linked 5,260 of them to <strong>5,283 distinct repositories</strong>. We obtained source code for 4,673. We recorded coverage alongside warnings so a reader could tell which files the tools had been able to inspect.</p>
+<p>We checked six potential obstacles, from software dependencies and CUDA builds to missing data, weights or code. One early rule flagged calls to the PyTorch tensor constructor because it shared a name with a removed module. Once we checked what the calls referred to, <strong>1,559 repositories</strong> had no remaining source location supporting that warning. Across all six layers, <strong>944 repositories</strong> had static evidence of at least one specific risk. To tell whether a risk blocked an experiment, we had to run the task that depended on it.</p>
+<h3 id="s2"><span id="tasks"></span>What did we build from the investigations?</h3>
+<p>The vision track assembled <strong>75 evaluation tasks from 74 repositories</strong>. Each identifies the code revision, workload, inputs, reference result and rule for judging the output. One repository contributed both a denoising and a deblurring task. References include paper results and outputs tied to particular released weights. When a task uses an exception to the original numerical tolerance, its record retains both judgments.</p>
+
+<h2 class="part-title" id="s3"><span id="validation"></span>How we know what a repair recovered</h2>
+<h3 id="s4"><span id="pwc-net"></span>An old reference file can penalize a better prediction</h3>
+<p>PWC-Net estimates how far each pixel moves between two frames. One repaired run disagreed with a prediction saved in the authors’ repository. We tested two releases on the same GPU and image pair, each with its own weights. The June release reproduced the saved file almost exactly. The July release kept that file, but its own prediction came closer to the dataset’s known motion. Mean error fell from <strong>0.67 to 0.59 pixels</strong> on this pair. Identifying which release produced the reference changed how we judged the repair. <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Sun_PWC-Net_CNNs_for_CVPR_2018_paper.pdf">PWC-Net paper</a></p>
+<h3 id="s5"><span id="rcan"></span>A paper table can be checked against the generated images</h3>
+<p>For RCAN and RCAN+, we independently recomputed two image-quality measures from the super-resolution outputs and the high-resolution references. Across five datasets, <strong>all 100 values</strong> checked in Tables 2 and 3 fell within the specified tolerances. For four external datasets, the identity of every historical low-resolution input could not be verified. The score agreement is evidence for these model settings, with that uncertainty about the original inputs. <a href="https://openaccess.thecvf.com/content_ECCV_2018/papers/Yulun_Zhang_Image_Super-Resolution_Using_ECCV_2018_paper.pdf">RCAN paper, Tables 2–3</a></p>
+<h3 id="s6"><span id="benchmark"></span>Can someone else run the submitted repair?</h3>
+<p>We gave a coding agent a starting repository and a scientific task. An independent evaluator took its submitted code, reran the workload in a clean environment and checked the outputs under the task’s recorded rules. <strong>GPT-6.2 Sol at low reasoning effort passed 35 of 40 first attempts.</strong> Four attempts timed out before submission. In the remaining attempt, the agent submitted the program that had generated all 379 frames. It tried to write a configuration file in a read-only source directory during grading, so neither image-quality measure could be computed. The reference repair completed the same evaluation.</p>
+<p>We prioritized tasks with verified inputs and suitable hardware. The other 35 of the 75 tasks had no first attempt by the 6 December cutoff. When reviewing a repair, I now ask which result another researcher could recover with just the submitted code, the specified inputs and the scoring rule.</p>
+<section id="earlier-work" class="earlier-work"><h2>Earlier experiments</h2>
+<p>By 30 November, the vision team had verified at least one author task in 85 selected repositories. Of those, 63 passed after a source or build repair. The December count of 75 evaluation tasks across 74 repositories describes the tasks assembled for independent grading. The two counts use different inclusion criteria.</p>
+<p>The earlier brief also records the four-repository, 14-test grading pilot and the release-by-release PWC-Net measurements. <a href="reporevive-2026-11-30.html">Read the 30 November research brief</a> · <a href="reporevive-2026-11-30.pdf">PDF</a></p></section></article></div></main></body></html>
