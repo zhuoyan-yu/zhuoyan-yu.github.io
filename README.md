@@ -68,6 +68,7 @@ resume are linked without altering their contents.
 - `assets/codeforge-preview.png`: Figure 1, page 1 of `CodeFORGE.pdf`.
 - `assets/codeforge-framework.png`: Figure 2, page 4 of `CodeFORGE.pdf`.
 - `assets/mygo-comparison.png`: Figure 3, page 6 of `mygo-report.pdf` (caption excluded).
+- `assets/recsys-rating-gain.png`: FLICKR-AES paired mean gain and 95% viewer-bootstrap interval from `reports/personalized_image_recommendation.html`.
 - `assets/figure-transcription.svg`: original schematic based on the September 9
   resume project description, labeled as a method illustration.
 - `assets/curistro-workflow.svg`: original schematic of teaching an AI student,
