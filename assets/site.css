@@ -89,6 +89,12 @@ figcaption { font-size: 10px; line-height: 1.5; color: var(--muted); margin-top:
 .framework-details img { width: 100%; border: 1px solid var(--line); background: white; padding: 10px; border-radius: 3px; }
 .framework-details figcaption { margin-top: 12px; }
 .publication-notice { margin-top: 18px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.paper-entry { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 22px; border-top: 1px solid var(--line); margin-top: 25px; padding-top: 22px; break-inside: avoid; }
+.paper-entry .item-kicker { align-self: start; margin-top: 2px; gap: 6px; }
+.paper-entry .preprint { background: #eeeae2; color: #625340; }
+.paper-entry .authors { margin-block: 6px 8px; font-size: 12px; }
+.paper-entry .paper-note { font-size: 13px; }
+.paper-entry .resource-links { margin-top: 9px; }
 .experience-item { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; }
 .experience-item + .experience-item { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line); }
 .experience-date { font-size: 12px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
@@ -131,6 +137,10 @@ figcaption { font-size: 10px; line-height: 1.5; color: var(--muted); margin-top:
   .project-item { grid-template-columns: 205px minmax(0, 1fr); gap: 24px; }
   .experience-item { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
   .contact-section { grid-template-columns: minmax(0, 1fr) 245px; gap: 35px; }
+}
+@media (max-width: 700px) {
+  .paper-entry { grid-template-columns: 1fr; gap: 0; }
+  .paper-entry .paper-note { font-size: 14px; }
 }
 @media (max-width: 600px) {
   .research-notes { grid-template-columns: 1fr; gap: 22px; }
