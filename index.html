@@ -152,6 +152,20 @@
           <div class="resource-links"><a href="reports/video-preview-upscaling.html">Read the project report <span aria-hidden="true">→</span></a><a href="reports/inference-time-decisions.pdf" aria-label="Download the video project report as a PDF">PDF</a></div>
         </div>
       </article>
+      <article class="project-item" id="recsys" aria-labelledby="recsys-title">
+        <figure class="project-figure">
+          <a class="figure-link" href="reports/personalized_image_recommendation.html" aria-label="Read the image recommendation study">
+            <img class="method-image" src="assets/recsys-comparison.svg" width="900" height="552" loading="lazy" alt="On LAPIS, the personal blend gained 2.30 rating points over the tuned global model and 3.09 over the crowd blend.">
+          </a>
+          <figcaption>Personal blend · Mean gain and paired 95% intervals</figcaption>
+        </figure>
+        <div><p class="item-kicker">Recommender systems · Course project <span>Fall 2026</span></p>
+          <h3 id="recsys-title"><a href="reports/personalized_image_recommendation.html">When Do Personal Ratings Improve Image Recommendations?</a></h3>
+          <p>My recommender picked a painting the viewer rated 100/100. It picked the same painting when I replaced the viewer’s 32 ratings with crowd averages for those images. I tested how much the viewer’s own ratings helped across three datasets.</p>
+          <p class="scope-note">For 552 LAPIS viewers, the personal blend gained 2.30 points over a tuned global model and 3.09 over the crowd blend (0–100 scale). Neither photo dataset showed a clear gain over both.</p>
+          <div class="resource-links"><a href="reports/personalized_image_recommendation.html">Read the study <span aria-hidden="true">→</span></a><a href="reports/personalized_image_recommendation.html#zh" lang="zh-CN">中文</a><a href="reports/personalized_image_recommendation.pdf" aria-label="Download the one-page English project brief" download>1-page PDF</a></div>
+        </div>
+      </article>
       <article class="project-item" aria-labelledby="mygo-title">
         <figure class="project-figure">
           <a class="figure-link" href="mygo-report.pdf#page=6" aria-label="View the MYGO qualitative comparison in the project report"><img src="assets/mygo-comparison.png" width="976" height="828" loading="lazy" alt="Qualitative examples from the MYGO report: baseline and MYGO generated images, conditioning depth, and predicted depth."></a>
@@ -162,19 +176,6 @@
           <p>Exploring how depth representation affects image generation. Co-designed an 18-channel conditioning signal for Stable Diffusion 1.5 ControlNet, combining raw depth, 16 ordinal layers, and occlusion boundaries.</p>
           <p class="scope-note">Compared with a single-channel baseline on 50k COCO images under a matched 20k-step training budget.</p>
           <div class="resource-links"><a href="mygo-report.pdf">Report <span aria-hidden="true">↗</span></a><a href="https://github.com/JosiahWayne/MYGO">Code <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="project-item" id="recsys" aria-labelledby="recsys-title">
-        <figure class="project-figure">
-          <a class="figure-link" href="reports/personalized_image_recommendation.html" aria-label="Read the image recommendation study">
-            <img class="method-image" src="assets/recsys-rating-gain.png" width="900" height="552" loading="lazy" alt="On FLICKR-AES, blending rankings gained 0.079 rating points over the global ranking. The paired 95% bootstrap interval was +0.021 to +0.142.">
-          </a>
-          <figcaption>Blended vs. global ranking · 95% paired interval</figcaption>
-        </figure>
-        <div><p class="item-kicker">Recommender systems <span>2026</span></p>
-          <h3 id="recsys-title"><a href="reports/personalized_image_recommendation.html">Personalized Image Recommendation from Sparse Aesthetic Ratings</a></h3>
-          <p>Given 32 ratings from a viewer, which of 20 new photos should a recommender show first? On FLICKR-AES, blending personal and population rankings raised the viewer-weighted mean rating of the selected photo from 4.261 to 4.340 out of 5 across 141 viewers and 701 pools.</p>
-          <div class="resource-links"><a href="reports/personalized_image_recommendation.html">Research report <span aria-hidden="true">↗</span></a><a href="reports/personalized_image_recommendation.html#zh" lang="zh-CN">中文</a><a href="reports/personalized_image_recommendation.pdf" aria-label="Download the English image recommendation report as a PDF" download>PDF</a></div>
         </div>
       </article>
       <article class="project-item" id="curistro" aria-labelledby="curistro-title">
@@ -203,6 +204,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated December 8, 2026</span><a href="#about">Back to top ↑</a></footer>
+  <footer class="shell site-footer"><span>© 2026 Zhuoyan Yu</span><span>Updated December 15, 2026</span><a href="#about">Back to top ↑</a></footer>
 </body>
 </html>

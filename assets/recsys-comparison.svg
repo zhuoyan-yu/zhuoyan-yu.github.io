@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 552" width="900" height="552" role="img" aria-labelledby="t d">
+  <title id="t">Mean rating gain of the personal blend on LAPIS</title>
+  <desc id="d">552 viewers. Versus tuned global, +2.30 points with a paired 95% interval of +1.34 to +3.25. Versus the crowd blend, +3.09 with an interval of +2.15 to +4.02.</desc>
+  <rect width="900" height="552" fill="#f6f8f2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#445a51">
+    <text x="52" y="63" font-size="40" font-weight="bold">LAPIS</text>
+    <text x="847" y="63" text-anchor="end" font-size="39">0–100 scale</text>
+    <path d="M52 90h796M52 441h796" stroke="#aebfb5" stroke-width="3"/>
+    <path d="M65 180V252M65 350V440" stroke="#879d91" stroke-dasharray="10 7" stroke-width="4"/>
+    <g fill="#215644">
+      <text x="51" y="153" font-size="47">vs. tuned global</text>
+      <text x="849" y="153" text-anchor="end" font-size="53" font-weight="bold">+2.30</text>
+      <path d="M306.2 202 H650.0 M306.2 185v34 M650.0 185v34" stroke="#215644" stroke-width="7"/>
+      <circle cx="479.0" cy="202" r="17" stroke="#fbfcf8" stroke-width="3"/>
+    </g>
+    <g fill="#805334">
+      <text x="51" y="324" font-size="47">vs. crowd blend</text>
+      <text x="849" y="324" text-anchor="end" font-size="53" font-weight="bold">+3.09</text>
+      <path d="M452.0 373 H788.6 M452.0 356v34 M788.6 356v34" stroke="#805334" stroke-width="7"/>
+      <circle cx="621.2" cy="373" r="17" stroke="#fbfcf8" stroke-width="3"/>
+    </g>
+    <path d="M65 441v13" stroke="#99a9a2" stroke-width="3"/>
+    <text x="65" y="505" text-anchor="middle" font-size="40">0</text>
+    <path d="M245 441v13" stroke="#99a9a2" stroke-width="3"/>
+    <text x="245" y="505" text-anchor="middle" font-size="40">+1</text>
+    <path d="M425 441v13" stroke="#99a9a2" stroke-width="3"/>
+    <text x="425" y="505" text-anchor="middle" font-size="40">+2</text>
+    <path d="M605 441v13" stroke="#99a9a2" stroke-width="3"/>
+    <text x="605" y="505" text-anchor="middle" font-size="40">+3</text>
+    <path d="M785 441v13" stroke="#99a9a2" stroke-width="3"/>
+    <text x="785" y="505" text-anchor="middle" font-size="40">+4</text>
+  </g>
+</svg>
